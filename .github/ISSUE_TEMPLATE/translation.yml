@@ -1,0 +1,61 @@
+name: Translation
+description: Corrections to a language pack or a new language
+labels: [translation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for translating! Get the translation kit and the rules in
+        [release/translations](https://github.com/ReNavi-ps2/renavi/tree/main/release/translations).
+        To agree on who translates what before you start, use
+        [Discussions → Translations](https://github.com/ReNavi-ps2/renavi/discussions/categories/translations).
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: Language name and three-letter code, for example Polish (pol) or Russian (rus)
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it
+      options:
+        - Fixes to an existing language
+        - New language
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files
+      description: Attach strings.tsv (or a zip of your XML folder), or give a link. Name the kit date you started from. Small fixes can be listed here as key + new text.
+    validations:
+      required: true
+  - type: dropdown
+    id: tested
+    attributes:
+      label: Tested
+      options:
+        - On a console
+        - In PCSX2
+        - Not tested
+    validations:
+      required: true
+  - type: input
+    id: credits
+    attributes:
+      label: Name for the credits
+      description: Name or nickname shown in About PlayStation BB Navigator and in the release notes. No e-mail addresses.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Letters the font may not have, strings you were unsure about, anything else.
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Licence
+      options:
+        - label: I agree that my translation is distributed with ReNavi under the GPL-3.0 licence.
+          required: true

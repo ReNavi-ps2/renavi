@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in ReNavi does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report! Questions and help with installation go to
+        [Discussions](https://github.com/ReNavi-ps2/renavi/discussions), please.
+  - type: input
+    id: version
+    attributes:
+      label: ReNavi version
+      description: System settings → Version, for example 002-002-003
+    validations:
+      required: true
+  - type: dropdown
+    id: console
+    attributes:
+      label: Console
+      options:
+        - Fat (SCPH-3xxxx / 5xxxx) with network adapter
+        - Slim (SCPH-7xxxx)
+        - Slim (SCPH-9xxxx)
+        - PSX (DESR)
+        - PCSX2 emulator
+        - Other (write below)
+    validations:
+      required: true
+  - type: dropdown
+    id: storage
+    attributes:
+      label: Where ReNavi is installed
+      options:
+        - Internal HDD / SSD
+        - USB drive
+        - MMCE (SD card)
+        - Other (write below)
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Navigator language
+      options: [English, Japanese, Russian, Ukrainian, German, French, Italian, Spanish, Portuguese, Hungarian, Chinese (Simplified)]
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Steps to reproduce, what you expected and what you saw. Photos or videos of the screen help a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: If you have SSH access, attach /tmp/bn_boot.log and /opt0/bn/bootnative.log.
+      render: text

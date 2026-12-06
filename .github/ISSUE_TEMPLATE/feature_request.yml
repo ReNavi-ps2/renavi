@@ -1,0 +1,16 @@
+name: Feature request
+description: An idea for ReNavi
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What should ReNavi do, and why would it help?
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Links, screenshots, how other homebrew does it.
