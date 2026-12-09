@@ -4,6 +4,29 @@ All notable changes in ReNavi compared with the last Sony release of PlayStation
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org/); preview builds carry the `-preview` suffix. Fixes after the first release arrive as over-the-air system updates and are listed here under their own versions.
 
+## [0.1.1-preview] — 2026-12-09
+Debug preview to find boot hangs on SATA adapters, GameStar and MemCard Pro 2. The same changes reach 0.1.0 consoles as system update 001-002-003.
+
+### Added
+- **Boot stage colours and kernel boot log:** each boot stage fills the screen with a colour (red, blue, green, yellow, black). After the colours come the kernel messages, shown until the splash. What each screen means: [README → If the console stops during boot](README.md#if-the-console-stops-during-boot).
+- Disk image on USB: the Game Channel USB tab works; the drive is read through the IOP.
+- Games and apps start when the system runs from a disk image on MMCE or USB, also on consoles without an HDD.
+- **Reboot** from a disk image starts `PSBBN/BB_MMCE.ELF` or `BB_USB.ELF` next to the image again.
+- Game Info shows the game's path.
+- HOSDMenu is delivered by system updates and starts directly from the Power and HOSDMenu menus.
+
+### Changed
+- Linux kernel: virtual HDD boot from USB, faster exFAT, GameStar SSD support. Kernel updates also refresh the loader (`BB.ELF`, `osdboot.elf`) and, for an image on MMCE, `PSBBN/BB_MMCE.ELF`.
+- Network setup: open-bn build of `netconf.so` (connection check, cancel and memory card fixes). No initial network setup without a network adapter; it is asked again only when the MAC address changes.
+- OSDMenu MBR: MMCE/USB virtual HDD with ATA fallback; **Triangle** at boot starts wLaunchELF, **Square** starts HOSDMenu.
+- The update licence dialog shows where the update comes from (USB drive or network mirror).
+- System Settings: simpler left-aligned layout.
+- The hardware report goes to the boot medium: MMCE when booted from MMCE, otherwise USB (not on SCPH-75000 and later).
+
+### Fixed
+- ISO files over 2 GiB on MMCE, USB and ATA are found; `CD`/`DVD` folder names in any letter case.
+- PAL: the boot logo is centred, with no logo fragment in the bottom-right corner.
+
 ## [0.1.0-preview] — 2026-12
 
 First public preview. Everything below is relative to Sony PSBBN 0.32.
@@ -190,4 +213,5 @@ First public preview. Everything below is relative to Sony PSBBN 0.32.
 ### Known issues
 - On Slim SCPH-75000 and newer, cover art is not saved to USB drives yet. <!-- §187, DOCS_DECKARD_USB.md -->
 
+[0.1.1-preview]: https://github.com/ReNavi-ps2/renavi/releases/tag/v0.1.1-preview
 [0.1.0-preview]: https://github.com/ReNavi-ps2/renavi/releases/tag/v0.1.0-preview

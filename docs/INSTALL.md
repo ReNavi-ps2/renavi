@@ -1,6 +1,6 @@
 # ReNavi Installation Guide
 
-This guide covers downloading, checking and installing the ReNavi Public Preview disk image: `renavi-v0.1.0-preview.zip`, ~1 GB, which holds `psbbn.img` (**11.5 GiB** unpacked).
+This guide covers downloading, checking and installing the ReNavi Public Preview disk image: `renavi-v0.1.1-preview.zip`, ~1 GB, which holds `psbbn.img` (**11.5 GiB** unpacked).
 
 ---
 
@@ -10,8 +10,9 @@ This guide covers downloading, checking and installing the ReNavi Public Preview
 > **Back up first!** Writing the image to an internal HDD or SSD erases the whole drive and all its partitions. Double-check the target drive before you start writing.
 
 Download from the Internet Archive: **[https://archive.org/details/renavi-ps2](https://archive.org/details/renavi-ps2)**
-- `renavi-v0.1.0-preview.zip` (needed for HDD/SSD and MMCE)
-- `BB_NOHDD.ELF` (only for booting from MMCE without an internal HDD)
+- `renavi-v0.1.1-preview.zip` (needed for HDD/SSD and MMCE)
+- `BB_MMCE.ELF` (only for booting from the image on MMCE without an internal HDD)
+- `BB_USB.ELF` (only for booting from the image on a USB drive without an internal HDD)
 - `BB_GAMESTAR.ELF` (only for drives connected through a third-party SATA adapter such as GameStar)
 - `SHA256SUMS`
 
@@ -28,8 +29,9 @@ shasum -a 256 -c SHA256SUMS      # or on Linux: sha256sum -c SHA256SUMS
 
 **Windows (Command Prompt):**
 ```bat
-certutil -hashfile renavi-v0.1.0-preview.zip SHA256
-certutil -hashfile BB_NOHDD.ELF SHA256
+certutil -hashfile renavi-v0.1.1-preview.zip SHA256
+certutil -hashfile BB_MMCE.ELF SHA256
+certutil -hashfile BB_USB.ELF SHA256
 certutil -hashfile BB_GAMESTAR.ELF SHA256
 ```
 Compare the printed hashes with `SHA256SUMS`.
@@ -42,7 +44,7 @@ You need about 12 GiB of free space. Skip this step if you write to an HDD/SSD w
 
 - **Windows:** right-click the ZIP → **Extract All…**
 - **macOS:** double-click the ZIP.
-- **Linux:** `unzip renavi-v0.1.0-preview.zip`
+- **Linux:** `unzip renavi-v0.1.1-preview.zip`
 
 The result is `psbbn.img` (12,348,030,976 bytes).
 
@@ -54,7 +56,7 @@ The result is `psbbn.img` (12,348,030,976 bytes).
 
 1. Connect the PS2 HDD/SSD to your PC with a USB-to-IDE/SATA adapter.
 2. Write the image to the whole drive:
-   - **Windows / macOS / Linux:** **[balenaEtcher](https://etcher.balena.io/)** — select `renavi-v0.1.0-preview.zip` (or `psbbn.img`) and the PS2 drive.
+   - **Windows / macOS / Linux:** **[balenaEtcher](https://etcher.balena.io/)** — select `renavi-v0.1.1-preview.zip` (or `psbbn.img`) and the PS2 drive.
    - **Windows:** **[Rufus](https://rufus.ie/)** (DD image mode) or **Win32 Disk Imager** with `psbbn.img`.
    - **macOS:**
      ```sh
@@ -86,8 +88,10 @@ The result is `psbbn.img` (12,348,030,976 bytes).
    PSBBN/psbbn.img
    ```
    *(The kernel looks for `mmce0:/PSBBN/psbbn.img`, then `mmce1:/PSBBN/psbbn.img`.)*
-3. Put `BB_NOHDD.ELF` wherever you launch homebrew from (USB drive, memory card, MMCE, HDD).
-4. Insert the SD card into SD2PSX / MemCard PRO2, power on the PS2 and launch `BB_NOHDD.ELF` with your usual launcher (FMCB, PS2BBL, OPL, wLaunchELF…).
+3. Copy `BB_MMCE.ELF` into the same folder (`PSBBN/BB_MMCE.ELF`): **Reboot** in the Power menu starts it from there. You can also keep a copy wherever you launch homebrew from.
+4. Insert the SD card into SD2PSX / MemCard PRO2, power on the PS2 and launch `BB_MMCE.ELF` with your usual launcher (FMCB, PS2BBL, OPL, wLaunchELF…).
+
+   **USB drive instead of MMCE:** the same steps on an exFAT USB drive, with `BB_USB.ELF` (`PSBBN/psbbn.img` and `PSBBN/BB_USB.ELF`). System updates refresh `PSBBN/BB_MMCE.ELF` on MMCE by themselves; on a USB drive copy the new `BB_USB.ELF` from a PC.
 5. Wait for ReNavi to start. MMCE is slower than an HDD (about 0.3–0.4 MiB/s), so the first boot takes a few minutes.
 
 > [!CAUTION]

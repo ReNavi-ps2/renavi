@@ -98,8 +98,9 @@
 
 | File | What it is |
 |---|---|
-| `renavi-v0.1.0-preview.zip` | Disk image `psbbn.img`, ~1 GB download (11.5 GiB unpacked) for internal HDD/SSD and MMCE. Opens with the built-in unzip of Windows and macOS. |
-| `BB_NOHDD.ELF` | Boots ReNavi from MMCE on consoles without an internal HDD |
+| `renavi-v0.1.1-preview.zip` | Disk image `psbbn.img`, ~1 GB download (11.5 GiB unpacked) for internal HDD/SSD and MMCE. Opens with the built-in unzip of Windows and macOS. |
+| `BB_MMCE.ELF` | Boots ReNavi from the disk image on MMCE (SD2PSX / MemCard PRO2); no internal HDD needed |
+| `BB_USB.ELF` | Boots ReNavi from the disk image on a USB drive; no internal HDD needed |
 | `BB_GAMESTAR.ELF` | Boots ReNavi from an SSD/HDD connected through a third-party SATA adapter (GameStar) |
 | `SHA256SUMS` | Checksums of the files above |
 
@@ -113,6 +114,7 @@
 | **Fat PS2 with a third-party SATA adapter (GameStar)** | SATA SSD/HDD of 16 GB or more + PC adapter; ReNavi starts with `BB_GAMESTAR.ELF` (disk runs in PIO mode, slower than the Sony adapter) |
 | **Slim PS2 with internal HDD mod** | Internal HDD/SSD of 16 GB or more + PC adapter |
 | **Any PS2 without HDD (MMCE)** | **SD2PSX** or **MemCard PRO2** + exFAT SD card of 16 GB or more + any way to launch an ELF |
+| **Any PS2 without HDD (USB)** | exFAT USB drive of 16 GB or more + any way to launch an ELF |
 
 > [!NOTE]
 > On Slim SCPH-75000 and newer, cover art is not saved to USB drives yet; covers for games on the HDD and MMCE work.
@@ -124,9 +126,9 @@
 > [!WARNING]
 > Writing the image to an internal HDD/SSD **erases all partitions and data** on that drive. Back it up first.
 
-- **Internal HDD / SSD:** check `SHA256SUMS`, then write `renavi-v0.1.0-preview.zip` to the drive with **balenaEtcher** (it takes the ZIP as is), or unzip it and write `psbbn.img` with Rufus / `dd`. Put the drive back into the PS2 and power on — the OSDMenu MBR boots straight into ReNavi (hold **Square** at boot for HOSDMenu). Space beyond 11.5 GiB stays unused in this preview.
+- **Internal HDD / SSD:** check `SHA256SUMS`, then write `renavi-v0.1.1-preview.zip` to the drive with **balenaEtcher** (it takes the ZIP as is), or unzip it and write `psbbn.img` with Rufus / `dd`. Put the drive back into the PS2 and power on — the OSDMenu MBR boots straight into ReNavi (hold **Square** at boot for HOSDMenu). Space beyond 11.5 GiB stays unused in this preview.
 - **Third-party SATA adapter (GameStar):** write the image the same way, connect the drive through the adapter, and launch `BB_GAMESTAR.ELF` from wherever you launch homebrew.
-- **MMCE without HDD:** unzip, copy `psbbn.img` to an **exFAT** SD card as `PSBBN/psbbn.img`, and launch `BB_NOHDD.ELF` from wherever you launch homebrew (USB, memory card, MMCE, HDD).
+- **MMCE or USB without HDD:** unzip, copy `psbbn.img` to an **exFAT** SD card (MMCE) or USB drive as `PSBBN/psbbn.img`, put `BB_MMCE.ELF` (SD card) or `BB_USB.ELF` (USB drive) next to it in `PSBBN/`, and launch that ELF from wherever you launch homebrew. Games and apps start from the image too; **Reboot** in the Power menu starts the ELF from `PSBBN/` again.
 
 Step-by-step commands for Windows, macOS and Linux, and the game folder layout: **[docs/INSTALL.md](docs/INSTALL.md)**.
 
@@ -145,6 +147,22 @@ Step-by-step commands for Windows, macOS and Linux, and the game folder layout: 
 - **Bugs and feature requests:** [GitHub Issues](https://github.com/ReNavi-ps2/renavi/issues) (bug and feature forms are provided). Include your **console model**, **storage** (HDD / USB / MMCE), **ReNavi version** and, if possible, a photo of the screen.
 - **Questions and installation help:** [GitHub Discussions](https://github.com/ReNavi-ps2/renavi/discussions).
 - **Translations:** download the [translation kit](translations/), translate `strings.tsv` in any spreadsheet and send it with the [translation form](https://github.com/ReNavi-ps2/renavi/issues/new?template=translation.yml). Translations are GPL-3.0.
+
+### If the console stops during boot
+This build shows each boot stage as a screen colour. If the console hangs, the colour tells where. Please add it to the bug report, together with a photo of the screen.
+
+| Screen | Stage | Where it hangs |
+|---|---|---|
+| Black or the previous screen, before red | ReNavi's loader has not started | OSDMenu MBR, or the program you use to launch `BB_*.ELF` |
+| **Red** | The loader is running: I/O processor (IOP) reset, USB, network adapter, HDD drivers, video mode | Usually the drive or the SATA adapter |
+| **Blue** | Reading the boot configuration and the Linux kernel | Reading the disk, the disk image or the MMCE card |
+| **Green** | IOP reset for Linux, Linux IOP modules | |
+| **Yellow** | Starting the kernel | |
+| **Black** (about 1 second) | The kernel has started | Before its first messages |
+| **White text on black** | Kernel messages | The last lines show what it was doing. Take a photo of the whole screen |
+| ReNavi splash, then the menu | Boot finished | |
+
+If the console boots but something goes wrong later, it writes a hardware report about a minute after boot. The report goes to `ReNavi_logs/` on the USB drive (not on SCPH-75000 and later) or, if you boot from MMCE, on the MMCE card. Attach it to the bug report.
 
 ---
 
