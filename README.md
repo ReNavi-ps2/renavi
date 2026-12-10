@@ -149,12 +149,14 @@ Step-by-step commands for Windows, macOS and Linux, and the game folder layout: 
 - **Translations:** download the [translation kit](translations/), translate `strings.tsv` in any spreadsheet and send it with the [translation form](https://github.com/ReNavi-ps2/renavi/issues/new?template=translation.yml). Translations are GPL-3.0.
 
 ### If the console stops during boot
-This build shows each boot stage as a screen colour. If the console hangs, the colour tells where. Please add it to the bug report, together with a photo of the screen.
+This build shows each boot stage as a screen colour, each held for at least half a second. If the console hangs, the colour tells where. Please add it to the bug report, together with a photo of the screen.
 
 | Screen | Stage | Where it hangs |
 |---|---|---|
 | Black or the previous screen, before red | ReNavi's loader has not started | OSDMenu MBR, or the program you use to launch `BB_*.ELF` |
-| **Red** | The loader is running: I/O processor (IOP) reset, USB, network adapter, HDD drivers, video mode | Usually the drive or the SATA adapter |
+| **Red** | The loader is running: I/O processor (IOP) reset, USB, network adapter, HDD drivers | Usually the drive or the SATA adapter |
+| **Red, then black** | Setting the video mode | Video mode or the TV signal |
+| **Purple** | Video mode set | Right after the video mode, before reading the disk |
 | **Blue** | Reading the boot configuration and the Linux kernel | Reading the disk, the disk image or the MMCE card |
 | **Green** | IOP reset for Linux, Linux IOP modules | |
 | **Yellow** | Starting the kernel | |
